@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sgarbi Wednesday - Imprevisti FC26</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">EA SPORTS FC 26 · Sheffield Wednesday</p>
+      <h1>Sgarbi Wednesday</h1>
+      <p class="subtitle">Generatore di imprevisti prepartita, sessione mercato e registro carriera.</p>
+    </div>
+    <div class="header-card">
+      <span class="label">Mister</span>
+      <strong>Sgarbi</strong>
+      <span class="pill danger">Serie negativa ready</span>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Sezioni app">
+    <button class="tab active" data-tab="prepartita">Prepartita</button>
+    <button class="tab" data-tab="mercato">Sessione mercato</button>
+    <button class="tab" data-tab="rosa">Rosa e distinta</button>
+    <button class="tab" data-tab="registro">Registro</button>
+    <button class="tab" data-tab="impostazioni">Impostazioni</button>
+  </nav>
+
+  <main>
+    <section id="prepartita" class="page active">
+      <div class="grid two">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Estrazione</p>
+              <h2>Imprevisto prepartita</h2>
+            </div>
+            <span class="pill">0 o 1 evento</span>
+          </div>
+          <div class="controls">
+            <label>
+              Probabilità “nessun imprevisto”
+              <input id="noEventChance" type="range" min="0" max="90" value="45" />
+              <span id="noEventLabel">45%</span>
+            </label>
+            <label class="toggle">
+              <input id="negativeMode" type="checkbox" />
+              <span>Modalità serie negativa</span>
+            </label>
+          </div>
+          <button id="drawPrematch" class="primary">Estrai prepartita</button>
+          <div id="prematchResult" class="result empty">Premi “Estrai prepartita”.</div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Distinta</p>
+              <h2>Numeri 1–28</h2>
+            </div>
+            <span class="pill muted">usata nelle estrazioni</span>
+          </div>
+          <p class="hint">Gli imprevisti che richiedono “giocatori estratti” pescano da questi slot. Puoi modificarli in “Rosa e distinta”.</p>
+          <div id="matchdayMini" class="mini-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="mercato" class="page">
+      <div class="grid two">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Estrazione obbligatoria</p>
+              <h2>2 imprevisti di sessione mercato</h2>
+            </div>
+            <span class="pill danger">escono sempre</span>
+          </div>
+          <button id="drawMarket" class="primary">Estrai 2 imprevisti mercato</button>
+          <div id="marketResult" class="result empty">Premi “Estrai 2 imprevisti mercato”.</div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Regole rapide</p>
+              <h2>Come usarli</h2>
+            </div>
+          </div>
+          <ul class="rules">
+            <li>Gli eventi mercato non hanno “nessun imprevisto”.</li>
+            <li>Se un evento chiede di estrarre un giocatore, l’app lo fa automaticamente.</li>
+            <li>I giocatori in prestito da te e quelli tuoi in prestito altrove sono trattati diversamente.</li>
+            <li>Puoi salvare ogni evento nel registro con un click.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="rosa" class="page">
+      <div class="grid two wide-left">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Rosa</p>
+              <h2>Giocatori Sheffield Wednesday</h2>
+            </div>
+            <button id="resetRoster" class="ghost">Ripristina rosa</button>
+          </div>
+          <form id="addPlayerForm" class="form add-player-form">
+            <div class="form-head">
+              <div>
+                <p class="eyebrow">Mercato / vivaio</p>
+                <h3>Aggiungi giocatore alla rosa</h3>
+              </div>
+            </div>
+            <div class="form-grid">
+              <label>Nome completo
+                <input id="newPlayerName" placeholder="es. Mario Rossi" required />
+              </label>
+              <label>Nome breve
+                <input id="newPlayerShort" placeholder="es. Rossi" />
+              </label>
+              <label>Reparto
+                <select id="newPlayerGroup">
+                  <option>Portieri</option>
+                  <option>Difensori</option>
+                  <option>Centrocampisti</option>
+                  <option>Attaccanti</option>
+                </select>
+              </label>
+              <label>Posizione
+                <select id="newPlayerRole">
+                  <option>POR</option>
+                  <option>DIF</option>
+                  <option>CEN</option>
+                  <option>ATT</option>
+                </select>
+              </label>
+              <label>Stato cartellino
+                <select id="newPlayerStatus">
+                  <option value="owned">Mio</option>
+                  <option value="loanIn">In prestito a me</option>
+                  <option value="loanOut">Mio in prestito altrove</option>
+                </select>
+              </label>
+              <label>Ruolo squadra
+                <select id="newPlayerSquadRole">
+                  <option>Cruciale</option>
+                  <option>Importante</option>
+                  <option selected>Turnover</option>
+                  <option>Sporadico</option>
+                  <option>Promessa</option>
+                </select>
+              </label>
+            </div>
+            <label class="toggle add-to-matchday">
+              <input id="newPlayerAddToMatchday" type="checkbox" checked />
+              <span>Aggiungi alla prima slot libera della distinta 1–28, se disponibile</span>
+            </label>
+            <button class="primary full" type="submit">Aggiungi alla rosa</button>
+          </form>
+
+          <div id="rosterTable" class="roster-table"></div>
+        </article>
+        <article class="panel sticky">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Distinta partita</p>
+              <h2>Slot 1–28</h2>
+            </div>
+          </div>
+          <p class="hint">Ordine consigliato: 1–11 titolari, 12–20 panchina, 21–28 riserve extra. L’estrazione usa questi slot.</p>
+          <div id="matchdayEditor" class="slot-editor"></div>
+          <button id="saveMatchday" class="primary full">Salva distinta</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="registro" class="page">
+      <div class="grid two wide-left">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Storico</p>
+              <h2>Registro carriera</h2>
+            </div>
+            <div class="button-row">
+              <button id="exportCsv" class="ghost">Esporta CSV</button>
+              <button id="clearLog" class="ghost danger-text">Svuota</button>
+            </div>
+          </div>
+          <div id="logList" class="log-list empty">Nessuna voce nel registro.</div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Aggiunta manuale</p>
+              <h2>Nuova voce</h2>
+            </div>
+          </div>
+          <form id="manualLogForm" class="form">
+            <label>Tipo
+              <select id="manualType">
+                <option>Rinnovo</option>
+                <option>Cessione</option>
+                <option>Prestito</option>
+                <option>Acquisto</option>
+                <option>Ruolo squadra</option>
+                <option>Infortunio narrativo</option>
+                <option>Imprevisto</option>
+                <option>Altro</option>
+              </select>
+            </label>
+            <label>Giocatore / soggetto
+              <input id="manualPlayer" placeholder="es. Hilgers, Sgarbi, Dirigenza" />
+            </label>
+            <label>Dettaglio
+              <textarea id="manualDetail" rows="5" placeholder="es. Rinnovato fino al 2028 con ruolo Importante."></textarea>
+            </label>
+            <button class="primary full" type="submit">Aggiungi al registro</button>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <section id="impostazioni" class="page">
+      <div class="grid two">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Backup</p>
+              <h2>Salvataggi locali</h2>
+            </div>
+          </div>
+          <p class="hint">I dati vengono salvati nel browser con localStorage. Se cambi browser o cancelli cache, esporta prima il backup.</p>
+          <div class="button-row stack-mobile">
+            <button id="exportJson" class="primary">Esporta backup JSON</button>
+            <label class="file-label">Importa JSON
+              <input id="importJson" type="file" accept="application/json" />
+            </label>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Info</p>
+              <h2>Versione</h2>
+            </div>
+          </div>
+          <p>Versione statica offline aggiornata. Apri <strong>index.html</strong> nel browser e usala anche senza internet.</p>
+          <p class="hint">Gli eventi sono modificabili direttamente nel file <code>app.js</code>.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <template id="eventTemplate">
+    <div class="event-card">
+      <div class="event-head">
+        <span class="pill type"></span>
+        <span class="pill severity"></span>
+      </div>
+      <h3></h3>
+      <p class="description"></p>
+      <div class="draws"></div>
+      <div class="effect"></div>
+      <button class="save-event ghost">Salva nel registro</button>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
